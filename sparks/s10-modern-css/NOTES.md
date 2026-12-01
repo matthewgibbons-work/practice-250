@@ -1,6 +1,6 @@
 > Model answer, written by Claude for the instructor's practice repo.
 
-# NOTES — S11 · Tokens and dark mode
+# NOTES — S10 · Tokens and dark mode
 
 ## Intent
 A December stargazing checklist for our campus astronomy club's first night out: five things to find in the sky, ticked off as you spot them. People use it outside, on a phone, in the dark, so a white screen ruins their night vision and lights up the whole group. It has to follow their phone's dark setting, stay readable, and show at a glance what they've already found.
