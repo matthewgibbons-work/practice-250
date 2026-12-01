@@ -45,7 +45,7 @@ Everything else in this file still applies in `try/`: the scope, the plan before
 
 DIGHT 250 is HTML and CSS only.
 
-- **HTML and CSS only.** No JavaScript anywhere in this repo, with one exception: the Dec 9 bridge Spark in `sparks/s14-bridge/` may use plain JavaScript (no libraries). Outside that folder, if something seems to need JS, find the HTML or CSS way (for example `<details>`/`<summary>`, `:target`, `:has()`, or a plain link).
+- **HTML and CSS only.** No JavaScript anywhere in this repo, with one exception: the Dec 9 bridge Spark in `sparks/s13-bridge/` may use plain JavaScript (no libraries). Outside that folder, if something seems to need JS, find the HTML or CSS way (for example `<details>`/`<summary>`, `:target`, `:has()`, or a plain link).
 - **No frameworks, libraries, or preprocessors.** No Tailwind, Bootstrap, Sass, or CSS frameworks of any kind. Hand-written CSS in `.css` files, linked with `<link>`.
 - **Web fonts are fine** (for example Google Fonts via `<link>`). Say what you added and why.
 - **HTML must pass the W3C/Nu validator** (https://validator.w3.org/nu/). Write valid HTML from the start; don't leave it for the student to fix.
