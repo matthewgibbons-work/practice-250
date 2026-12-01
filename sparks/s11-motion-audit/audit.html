@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit · Saturday Cleanup</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #1d1d1d;
+    background: #f4f4f4;
+  }
+
+  main {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  a:focus-visible {
+    outline: 3px solid #1f6f4a;
+    outline-offset: 3px;
+  }
+
+  .audit {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+
+  .audit caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .audit th,
+  .audit td {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .audit thead th {
+    background: #e6efe9;
+  }
+
+  /* On a phone, each row becomes a block, its headers spelled out by the cells' order. */
+  @media (max-width: 40rem) {
+    .audit thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .audit tr,
+    .audit th,
+    .audit td {
+      display: block;
+    }
+
+    .audit tr {
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+    }
+
+    .audit td::before {
+      display: block;
+      font-weight: 700;
+      content: attr(data-label);
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Audit of the Saturday Cleanup page</h1>
+  <p><a href="index.html">Back to the cleanup page</a></p>
+
+  <table class="audit">
+    <caption>Every check I ran, what it found, and how I fixed it</caption>
+    <thead>
+      <tr><th scope="col">Check</th><th scope="col">How I ran it</th><th scope="col">What I found</th><th scope="col">Fix</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Reduced motion</th>
+        <td data-label="How I ran it">DevTools → Rendering → emulate <code>prefers-reduced-motion: reduce</code>, then watched for ten seconds.</td>
+        <td data-label="What I found">The banner bounced forever (<code>infinite</code>), with or without reduce. That breaks WCAG 2.2.2, and it's the first thing you see.</td>
+        <td data-label="Fix">Removed the bounce. The banner now arrives once in 400ms, and the cards lift on hover, both only inside <code>@media (prefers-reduced-motion: no-preference)</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Keyboard: focus</th>
+        <td data-label="How I ran it">Mouse away; Tab through the whole page.</td>
+        <td data-label="What I found">No focus ring anywhere: <code>a:focus, button:focus { outline: none; }</code>.</td>
+        <td data-label="Fix">Deleted that rule. <code>a:focus-visible</code> draws a 3px green outline, 5.57:1 on the page's grey.</td>
+      </tr>
+      <tr>
+        <th scope="row">Keyboard: cards</th>
+        <td data-label="How I ran it">Hovered each card, then tabbed to it.</td>
+        <td data-label="What I found">Cards lifted on <code>:hover</code> only; a keyboard user saw nothing.</td>
+        <td data-label="Fix"><code>.card:hover, .card:focus-visible</code> share the shadow and the lift.</td>
+      </tr>
+      <tr>
+        <th scope="row">Keyboard: Sign up</th>
+        <td data-label="How I ran it">Tabbed past the last card to the end of the page.</td>
+        <td data-label="What I found">Tab skipped Sign up. It was an <code>&lt;a&gt;</code> with no <code>href</code>, so it wasn't a link and went nowhere for anyone.</td>
+        <td data-label="Fix">A real link: an email to the group with the subject filled in, labelled "Sign up by email" so nobody expects a form.</td>
+      </tr>
+      <tr>
+        <th scope="row">320px</th>
+        <td data-label="How I ran it">DevTools device toolbar at 320px wide.</td>
+        <td data-label="What I found">The whole page scrolled sideways: 876px wide, because the schedule table was <code>width: 860px</code>.</td>
+        <td data-label="Fix"><code>width: 100%</code>, plus tighter cells and a smaller size under 30rem. The page is now exactly 320px wide.</td>
+      </tr>
+      <tr>
+        <th scope="row">200% zoom</th>
+        <td data-label="How I ran it">Zoomed in, and checked the same box at 320px, where the text wraps the same way.</td>
+        <td data-label="What I found">The rain plan was cut off: <code>.notice</code> had <code>height: 9rem; overflow: hidden</code>, and its text needed 237px of a 144px box.</td>
+        <td data-label="Fix">Removed the fixed height and the overflow, so the box grows with its text.</td>
+      </tr>
+      <tr>
+        <th scope="row">Contrast</th>
+        <td data-label="How I ran it">Each text color against its background, with the WCAG formula (WebAIM's checker gives the same).</td>
+        <td data-label="What I found"><code>.small</code> was #a8a8a8: 2.38:1 on white and 2.16:1 on the page's #f4f4f4, under 4.5:1.</td>
+        <td data-label="Fix">#595959: 7.0:1 on white, 6.37:1 on #f4f4f4.</td>
+      </tr>
+      <tr>
+        <th scope="row">Image</th>
+        <td data-label="How I ran it">Read the image's <code>alt</code>, and its name in the browser's accessibility tree.</td>
+        <td data-label="What I found">No <code>alt</code> at all, so a screen reader announces an unlabelled image.</td>
+        <td data-label="Fix">It's a decorative drawing of the park with nothing to read, so <code>alt=""</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Headings</th>
+        <td data-label="How I ran it">The headings list in the accessibility tree.</td>
+        <td data-label="What I found">The cards jumped from <code>&lt;h2&gt;</code> to <code>&lt;h4&gt;</code>.</td>
+        <td data-label="Fix">The card headings are <code>&lt;h3&gt;</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Schedule table</th>
+        <td data-label="How I ran it">Read its markup and its accessibility tree.</td>
+        <td data-label="What I found">No caption, and the header row was ordinary <code>&lt;td&gt;</code> cells, so nothing said "Time" or "Where" for each cell.</td>
+        <td data-label="Fix">A <code>&lt;caption&gt;</code>, <code>&lt;th scope="col"&gt;</code> headers in a <code>&lt;thead&gt;</code>, and the rows in a <code>&lt;tbody&gt;</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Link text</th>
+        <td data-label="How I ran it">Listed every link's text on its own.</td>
+        <td data-label="What I found">"Click here" says nothing in a list of links.</td>
+        <td data-label="Fix">"Ask us about accessibility or parking".</td>
+      </tr>
+      <tr>
+        <th scope="row">Validator</th>
+        <td data-label="How I ran it">The Feedback checks run after the push (the Nu validator on both pages).</td>
+        <td data-label="What I found">To fill in from the first run.</td>
+        <td data-label="Fix">To fill in from the first run.</td>
+      </tr>
+      <tr>
+        <th scope="row">axe</th>
+        <td data-label="How I ran it">The Feedback checks run after the push (axe on both pages).</td>
+        <td data-label="What I found">To fill in from the first run.</td>
+        <td data-label="Fix">To fill in from the first run.</td>
+      </tr>
+      <tr>
+        <th scope="row">Screen reader</th>
+        <td data-label="How I ran it">Two minutes with VoiceOver (Cmd + F5): the rotor's headings and links, then the table.</td>
+        <td data-label="What I found">To fill in from the VoiceOver pass.</td>
+        <td data-label="Fix">To fill in from the VoiceOver pass.</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Cleanup · Riverside Volunteers</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font: 1.0625rem/1.5 system-ui, sans-serif;
+    color: #1d1d1d;
+    background: #f4f4f4;
+  }
+
+  header, main, footer {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  /* Fix: focus was switched off everywhere. Now the keyboard's cursor is a green ring. */
+  a:focus-visible {
+    outline: 3px solid #1f6f4a;
+    outline-offset: 3px;
+  }
+
+  .banner {
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: #1f6f4a;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .notice {
+    padding: 0.75rem 1rem;
+    border-left: 0.4rem solid #1f6f4a;
+    background: #fff;
+  }
+
+  .small {
+    color: #595959;
+    font-size: 0.9rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    display: block;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  }
+
+  /* Fix: hover only. Keyboard focus gets the same deeper shadow. */
+  .card:hover,
+  .card:focus-visible {
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.25);
+  }
+
+  .card h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: #1f6f4a;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .schedule {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+
+  .schedule caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+  }
+
+  .schedule th,
+  .schedule td {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .schedule th {
+    background: #e6efe9;
+  }
+
+  /* Fix: at 320px four columns didn't fit. Tighter cells and a smaller size on narrow screens. */
+  @media (max-width: 30rem) {
+    .schedule {
+      font-size: 0.875rem;
+    }
+
+    .schedule th,
+    .schedule td {
+      padding: 0.35rem;
+    }
+  }
+
+  /* The one bit of motion: the banner arrives once, so the date is the first thing you see.
+     Only for people who haven't asked their device to reduce motion; the cards lift too. */
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .banner {
+      animation: arrive 400ms ease-out;
+    }
+
+    .card {
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Saturday Cleanup at Riverside Park</h1>
+  <p class="small">Riverside Volunteers · every second Saturday · all ages welcome</p>
+</header>
+
+<main>
+  <p class="banner">Next cleanup: Saturday, 9:00 am. Bring a water bottle!</p>
+
+  <div class="notice">
+    <p>Gloves, bags, and grabbers are provided. Meet at the north pavilion by the playground. If it's raining hard at 7:00 am, we'll move to the following Saturday and post the change here and on the library notice board.</p>
+  </div>
+
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300'%3E%3Crect width='800' height='300' fill='%23cfe6d7'/%3E%3Cpath d='M0 220 Q200 160 400 220 T800 220 V300 H0Z' fill='%234a90b8'/%3E%3Ccircle cx='120' cy='140' r='50' fill='%231f6f4a'/%3E%3Ccircle cx='620' cy='120' r='70' fill='%231f6f4a'/%3E%3C/svg%3E" width="800" height="300" alt="">
+
+  <h2>Pick a spot</h2>
+  <div class="cards">
+    <a class="card" href="#riverbank">
+      <h3>The riverbank</h3>
+      <p class="small">Litter caught in the reeds. Waders provided for adults.</p>
+    </a>
+    <a class="card" href="#playground">
+      <h3>The playground</h3>
+      <p class="small">Good for families: sweep, pick up, wipe the benches.</p>
+    </a>
+    <a class="card" href="#trail">
+      <h3>The trail</h3>
+      <p class="small">A two-mile loop. Bring sturdy shoes.</p>
+    </a>
+  </div>
+
+  <h2 id="schedule">The morning</h2>
+  <table class="schedule">
+    <caption>The cleanup morning, from welcome to snacks</caption>
+    <thead>
+      <tr><th scope="col">Time</th><th scope="col">What happens</th><th scope="col">Where</th><th scope="col">Who leads</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>9:00 am</td><td>Welcome, safety talk, and gear</td><td>North pavilion</td><td>Rosa</td></tr>
+    <tr><td>9:20 am</td><td>Teams head to their spots</td><td>Riverbank, playground, trail</td><td>Team leads</td></tr>
+    <tr><td>11:00 am</td><td>Weigh the bags and recycle what we can</td><td>North pavilion</td><td>Jamal</td></tr>
+    <tr><td>11:30 am</td><td>Snacks and thank-yous</td><td>North pavilion</td><td>Everyone</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="riverbank">The riverbank</h2>
+  <p>Most of what we pick up here washes down from upstream. Stay on the gravel; the mud near the reeds is deeper than it looks.</p>
+
+  <h2 id="playground">The playground</h2>
+  <p>Children under 12 work here with a grown-up. We'll have smaller grabbers and gloves.</p>
+
+  <h2 id="trail">The trail</h2>
+  <p>Teams of three. Each team takes a stretch of the loop and a bag for recycling.</p>
+
+  <h2>Join us</h2>
+  <p>Signing up helps us bring enough gear and snacks.</p>
+  <p><a class="button" href="mailto:riverside.volunteers@example.org?subject=Saturday%20cleanup%20sign-up">Sign up by email</a></p>
+  <p>Questions? <a href="#contact">Ask us about accessibility or parking</a>.</p>
+</main>
+
+<footer id="contact">
+  <p class="small">Riverside Volunteers · riverside.volunteers@example.org</p>
+  <p><a href="audit.html">How this page was audited</a></p>
+</footer>
+
+</body>
+</html>
