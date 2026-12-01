@@ -93,7 +93,7 @@
         <th scope="row">Reduced motion</th>
         <td data-label="How I ran it">DevTools → Rendering → emulate <code>prefers-reduced-motion: reduce</code>, then watched for ten seconds.</td>
         <td data-label="What I found">The banner bounced forever (<code>infinite</code>), with or without reduce. That breaks WCAG 2.2.2, and it's the first thing you see.</td>
-        <td data-label="Fix">Removed the bounce. The banner now arrives once in 400ms, and the cards lift on hover, both only inside <code>@media (prefers-reduced-motion: no-preference)</code>.</td>
+        <td data-label="Fix">Removed the bounce. The banner now slides in once in 400ms, and the cards lift on hover, both only inside <code>@media (prefers-reduced-motion: no-preference)</code>.</td>
       </tr>
       <tr>
         <th scope="row">Keyboard: focus</th>
@@ -158,14 +158,14 @@
       <tr>
         <th scope="row">Validator</th>
         <td data-label="How I ran it">The Feedback checks run after the push (the Nu validator on both pages).</td>
-        <td data-label="What I found">To fill in from the first run.</td>
-        <td data-label="Fix">To fill in from the first run.</td>
+        <td data-label="What I found">One error on the cleanup page, and none of my hand checks found it: the picture's <code>src</code> (an SVG written into the address) had spaces in it, which aren't allowed in a URL. <code>audit.html</code> passed.</td>
+        <td data-label="Fix">Each space in the address became <code>%20</code>. The picture looks the same.</td>
       </tr>
       <tr>
         <th scope="row">axe</th>
         <td data-label="How I ran it">The Feedback checks run after the push (axe on both pages).</td>
-        <td data-label="What I found">To fill in from the first run.</td>
-        <td data-label="Fix">To fill in from the first run.</td>
+        <td data-label="What I found">One color-contrast warning on the cleanup page, after my fixes. Every pair passes by the formula, so it was my own motion: the banner faded in from <code>opacity: 0</code>, and axe checks the moment the page loads, while the white text is still faint. <code>audit.html</code> passed.</td>
+        <td data-label="Fix">The banner slides into place without fading, so its text is 6.12:1 from the first frame. A slide still draws the eye to the date.</td>
       </tr>
       <tr>
         <th scope="row">Screen reader</th>
